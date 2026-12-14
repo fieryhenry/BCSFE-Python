@@ -663,6 +663,8 @@ class SaveFile:
             self.ush3 = self.data.read_short()
             self.ui15 = self.data.read_int()
             self.ud1 = self.data.read_double()
+            if self.game_version >= 160100:
+                self.ui25 = self.data.read_int()
 
             assert self.data.read_int() == 90100
 
@@ -1756,6 +1758,8 @@ class SaveFile:
             self.data.write_short(self.ush3)
             self.data.write_int(self.ui15)
             self.data.write_double(self.ud1)
+            if self.game_version >= 160100:
+                self.data.write_int(self.ui25)
             self.data.write_int(90100)
 
         if self.game_version >= 90300:
@@ -2454,6 +2458,7 @@ class SaveFile:
             "ush3": self.ush3,
             "ui15": self.ui15,
             "ud1": self.ud1,
+            "ui25": self.ui25,
             "utl1": self.utl1,
             "uidd1": self.uidd1,
             "gauntlets": self.gauntlets.serialize(),
@@ -2828,6 +2833,7 @@ class SaveFile:
         save_file.ush3 = data.get("ush3", 0)
         save_file.ui15 = data.get("ui15", 0)
         save_file.ud1 = data.get("ud1", 0.0)
+        save_file.ui25 = data.get("ui25", 0)
         save_file.utl1 = data.get("utl1", [])
         save_file.uidd1 = data.get("uidd1", {})
         save_file.gauntlets = core.GauntletChapters.deserialize(
@@ -3077,6 +3083,7 @@ class SaveFile:
         self.ui22 = 0
         self.ui23 = 0
         self.ui24 = 0
+        self.ui25 = 0
 
         self.catfood = 0
         self.current_energy = 0

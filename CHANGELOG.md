@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.6.1] - 2026-12-14
+
+### Fixed
+
+- JP 16.1.0 save parsing
+
+- Fixed gamatoto helpers crashing the editor if adding too many
+
+- Fixed editor crashing if the current hash is not unicode decodable
+
+- Rare crash when finding the list of connection adb devices
+
 ## [3.6.0] - 2026-07-24
 
 ### Added
